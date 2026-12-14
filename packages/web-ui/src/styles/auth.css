@@ -132,6 +132,44 @@
     color: var(--ufba-muted);
   }
 
+  /* Estrutura fixa (tela de autorizar): a página não rola; o cartão encolhe e só o "Vai ver" (.ufba-scope) rola. */
+  .ufba-auth--fixed {
+    height: 100dvh;
+    overflow: hidden;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .ufba-auth--fixed .ufba-auth__main {
+    min-height: 0;
+    padding-block: 24px;
+  }
+  .ufba-auth--fixed .ufba-auth__column {
+    max-height: 100%;
+    min-height: 0;
+  }
+  .ufba-auth--fixed .ufba-auth__card {
+    min-height: 0;
+    padding-block: 28px;
+    gap: 16px;
+  }
+  .ufba-auth--fixed .ufba-auth__card > * {
+    flex: none;
+  }
+  .ufba-auth--fixed .ufba-auth__card > .ufba-scope {
+    flex: 1 1 auto;
+    min-height: 6rem;
+  }
+  .ufba-auth--fixed .ufba-scope__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  .ufba-auth--fixed .ufba-scope__list:focus-visible {
+    outline: 3px solid var(--ufba-accent);
+    outline-offset: 2px;
+  }
+
   @media (max-width: 819.98px) {
     .ufba-auth {
       grid-template-columns: minmax(0, 1fr);

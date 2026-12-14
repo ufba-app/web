@@ -194,6 +194,35 @@ test.describe('auth (API simulada)', () => {
     await page.waitForURL(`${WEB}/landed?code=abc&state=xyz`);
   });
 
+  test('estrutura fixa: a página não rola e só o "Vai ver" rola, com os botões sempre à vista', async ({ page }) => {
+    const perm = (source: string, n: number) => ({
+      key: `${source}.p${n}`,
+      source,
+      title: `Permissão ${n} do ${source}`,
+      description: 'Texto longo da permissão. '.repeat(8),
+      risk: 'low',
+      available: true,
+      unavailableReason: null,
+      granted: false,
+    });
+    const permissions = [perm('moodle', 1), perm('moodle', 2), perm('classroom', 1), perm('classroom', 2)];
+    await stubPanel(page);
+    await mockApi(
+      page,
+      { 'GET /me': () => ({ body: me }), 'GET /authorize/requests/req-1': () => ({ body: { ...authorizeRequest, permissions } }) },
+      AUTH,
+    );
+    await page.setViewportSize({ width: 1280, height: 700 });
+    await page.goto('/authorize?request=req-1');
+
+    const list = page.getByRole('list', { name: 'Vai ver' });
+    await expect(list).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)).toBe(true);
+    expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+    await expect(page.getByRole('button', { name: 'Autorizar' })).toBeInViewport();
+    await expect(page.getByRole('button', { name: 'Recusar' })).toBeInViewport();
+  });
+
   test('Recusar usa o deny e navega para o redirectTo', async ({ page }) => {
     await stubPanel(page);
     await mockApi(

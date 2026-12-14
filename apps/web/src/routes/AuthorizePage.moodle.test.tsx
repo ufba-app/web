@@ -152,23 +152,19 @@ describe('/authorize · permissão do Moodle (postar em fóruns)', () => {
     expect((seen.body as { permissions: string[] }).permissions.sort()).toEqual(['moodle.forum_write', 'siasb.schedule_write']);
   });
 
-  it('altura fixa: cada área tem tamanho pelo número de permissões, rola sozinha e recebe foco do teclado', async () => {
+  it('estrutura fixa: só a lista "Vai ver" rola (focável pelo teclado); as permissões não têm rolagem própria', async () => {
     mockRequest(request({ siasb: true }));
-    renderAuthApp('/authorize?request=req-1');
+    const { container } = renderAuthApp('/authorize?request=req-1');
 
     const moodle = await screen.findByRole('group', { name: 'Permissões do Moodle' });
-    const siasb = screen.getByRole('group', { name: 'Permissões do SIASB' });
-    // Uma permissão: área menor; duas: maior (as classes carregam a altura fixa no CSS).
-    expect(moodle).toHaveClass('web-perm-grp--one');
-    expect(siasb).toHaveClass('web-perm-grp--many');
-    expect(moodle).toHaveAttribute('tabindex', '0');
-    expect(siasb).toHaveAttribute('tabindex', '0');
+    const list = screen.getByRole('list', { name: 'Vai ver' });
+    expect(list).toHaveAttribute('tabindex', '0');
+    expect(moodle).not.toHaveAttribute('tabindex');
+    expect(container.querySelector('.ufba-auth--fixed')).not.toBeNull();
 
-    // Interagir NÃO muda a área: as classes (altura) são as mesmas depois de ligar e de abrir a confirmação.
     await userEvent.click(await forumSwitch());
     await screen.findByRole('group', { name: /Confirmar/ });
-    expect(screen.getByRole('group', { name: 'Permissões do Moodle' })).toHaveClass('web-perm-grp--one');
-    expect(screen.getByRole('group', { name: 'Permissões do SIASB' })).toHaveClass('web-perm-grp--many');
+    expect(screen.getByRole('list', { name: 'Vai ver' })).toBe(list);
   });
 
   it('não tem violações de acessibilidade (axe), com as duas áreas roláveis e uma confirmação aberta', async () => {
