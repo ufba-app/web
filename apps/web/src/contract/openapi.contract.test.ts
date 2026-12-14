@@ -174,6 +174,8 @@ describe('contrato do web × openapi.json da API', () => {
       ['POST', '/connections/siasb'],
       ['DELETE', '/connections/siasb'],
       ['GET', '/connections/classroom/start'],
+      ['GET', '/connections/gmail/start'],
+      ['DELETE', '/connections/gmail'],
       ['DELETE', '/connections/classroom/{email}'],
       ['GET', '/authorize/requests/{id}'],
       ['POST', '/authorize/requests/{id}/approve'],
@@ -274,6 +276,7 @@ describe('contrato do web × openapi.json da API', () => {
     'getMe.connections.moodle.health.reason: valores do web',
     'getMe.connections.classroom.accounts[].health.reason: valores do web',
     'getMe.connections.siasb.health.reason: valores do web',
+    'getMe.connections.gmail.health.reason: valores do web',
   ];
 
   it.each(responses)('a resposta de %s tem o formato que o web espera', (operationId, schema) => {

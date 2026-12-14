@@ -2,7 +2,7 @@ import { z } from 'zod/mini';
 import { offeredPermissionSchema } from './permissions';
 
 /** As fontes do pedido de autorização: as três de sempre mais o SIASB (só aparece para quem tem acesso a ele). */
-export const authorizeSourceSchema = z.enum(['sigaa', 'moodle', 'classroom', 'siasb']);
+export const authorizeSourceSchema = z.enum(['sigaa', 'moodle', 'classroom', 'siasb', 'gmail']);
 export type AuthorizeSource = z.infer<typeof authorizeSourceSchema>;
 
 export const authorizeSourceStatusSchema = z.enum([

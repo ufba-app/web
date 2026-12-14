@@ -56,6 +56,16 @@ export function removeClassroomAccount(email: string): Promise<void> {
   return request(`/connections/classroom/${encodeURIComponent(email)}`, { method: 'DELETE' });
 }
 
+/** DELETE /connections/gmail (204, sem corpo). */
+export function disconnectGmail(): Promise<void> {
+  return request('/connections/gmail', { method: 'DELETE' });
+}
+
+/** Navegação de página inteira (não é fetch): a API leva ao Google e volta para /connections. */
+export function gmailStartUrl(): string {
+  return apiUrl('/connections/gmail/start');
+}
+
 export type ClassroomApp = 'ufba' | 'guest';
 
 /** Navegação de página inteira (não é fetch): a API leva ao Google e volta para /connections. */

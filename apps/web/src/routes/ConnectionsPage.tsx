@@ -5,6 +5,8 @@ import { useNavigate, useSearchParams } from 'react-router';
 import { ApiError } from '../api/client';
 import {
   classroomStartUrl,
+  gmailStartUrl,
+  disconnectGmail,
   disconnectMoodle,
   disconnectSiasb,
   disconnectSigaa,
@@ -32,6 +34,7 @@ type Flash = { tone: 'info' | 'danger'; text: string };
 /** Volta do Classroom: a API redireciona para /connections?connected=classroom ou ?error=<code>&message=<texto>. */
 function flashFromQuery(params: URLSearchParams): Flash | null {
   if (params.get('connected') === 'classroom') return { tone: 'info', text: 'Conta do Classroom conectada.' };
+  if (params.get('connected') === 'gmail') return { tone: 'info', text: 'Gmail conectado.' };
   if (params.get('error')) {
     return {
       tone: 'danger',
@@ -41,7 +44,7 @@ function flashFromQuery(params: URLSearchParams): Flash | null {
   return null;
 }
 
-const DISCONNECT_NAME: Record<DisconnectSource, string> = { sigaa: 'SIGAA', moodle: 'Moodle', siasb: 'SIASB' };
+const DISCONNECT_NAME: Record<DisconnectSource, string> = { sigaa: 'SIGAA', moodle: 'Moodle', siasb: 'SIASB', gmail: 'Gmail' };
 
 const CLASSROOM_BUTTON: Record<ClassroomApp, string> = {
   ufba: 'Conectar conta @ufba.br',
@@ -83,15 +86,16 @@ export function ConnectionsPage() {
     }
   }, [params, navigate, queryClient]);
 
-  const { sigaa, moodle, classroom, siasb } = me.connections;
+  const { sigaa, moodle, classroom, siasb, gmail } = me.connections;
   const classroomConnected = classroom.accounts.some((a) => a.status === 'connected');
   // O SIASB só conta quando a API o oferece.
-  const total = (classroom.available ? 3 : 2) + (siasb.offered ? 1 : 0);
+  const total = (classroom.available ? 3 : 2) + (siasb.offered ? 1 : 0) + (gmail.offered ? 1 : 0);
   const connected = [
     sigaa.status === 'connected',
     moodle.status === 'connected',
     classroom.available && classroomConnected,
     siasb.offered && siasb.status === 'connected',
+    gmail.offered && gmail.status === 'connected',
   ].filter(Boolean).length;
 
   const removeAccount = async (email: string) => {
@@ -111,6 +115,7 @@ export function ConnectionsPage() {
       // Ao desconectar, o `/me` recarrega e a lista de permissões acompanha (o status do SIASB entra na chave dela).
       if (disconnecting === 'sigaa') await disconnectSigaa();
       else if (disconnecting === 'siasb') await disconnectSiasb();
+      else if (disconnecting === 'gmail') await disconnectGmail();
       else await disconnectMoodle();
       await queryClient.invalidateQueries({ queryKey: meQueryKey });
       notify.success(`${DISCONNECT_NAME[disconnecting]} desconectado.`);
@@ -322,6 +327,40 @@ export function ConnectionsPage() {
                 ))}
               </div>
             </div>
+          </SourceCard>
+        ) : null}
+
+        {gmail.offered ? (
+          <SourceCard
+            icon={<ServiceIcon service="gmail" size={26} />}
+            title="Gmail"
+            description={gmail.account ?? 'Seu e-mail @ufba.br · ler e enviar com a sua confirmação'}
+            status={
+              gmail.status === 'connected' ? (
+                <Chip tone="success">Conectado</Chip>
+              ) : gmail.status === 'reconnect_required' ? (
+                <Chip tone="danger">Precisa reconectar</Chip>
+              ) : undefined
+            }
+            action={
+              gmail.status === 'connected' ? (
+                <Button variant="ghost" size="sm" aria-label="Desconectar o Gmail" onPress={() => askDisconnect('gmail')}>
+                  Desconectar
+                </Button>
+              ) : (
+                <Button size="sm" onPress={() => window.location.assign(gmailStartUrl())}>
+                  {gmail.status === 'reconnect_required' ? 'Reconectar' : 'Conectar'}
+                </Button>
+              )
+            }
+          >
+            {gmail.health ? (
+              <ConnectionHealth
+                health={gmail.health}
+                onAction={(action) => (action === 'retry' ? void refreshMe() : window.location.assign(gmailStartUrl()))}
+                showAction={gmail.status === 'connected'}
+              />
+            ) : null}
           </SourceCard>
         ) : null}
 
