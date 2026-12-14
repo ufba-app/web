@@ -88,14 +88,8 @@ function PermissionGroup({ source, state }: { source: AuthorizeSource; state: Pe
   }
 
   return (
-    // Altura FIXA, com rolagem própria (um cartão por fonte): ligar uma permissão, abrir a confirmação ou mostrar o aviso
-    // nunca estica a tela, o conteúdo novo entra DENTRO da área. `tabIndex` deixa o teclado rolar a área.
-    <div
-      className={`web-perm-grp ${own.length === 1 ? 'web-perm-grp--one' : 'web-perm-grp--many'}`}
-      role="group"
-      aria-label={`Permissões do ${name}`}
-      tabIndex={0}
-    >
+    // Sem rolagem própria: quem rola é a lista "Vai ver" inteira (a página tem estrutura fixa).
+    <div className="web-perm-grp" role="group" aria-label={`Permissões do ${name}`}>
       {own.map((permission) => {
         const on = state.granted.has(permission.key);
         const confirming = state.confirming === permission.key;
@@ -138,7 +132,8 @@ export function SourcesList({ items, permissions }: SourcesListProps) {
   return (
     <div className="ufba-scope">
       <p className="ufba-scope__label">Vai ver</p>
-      <ul className="ufba-scope__list">
+      {/* `tabIndex`: o teclado rola a lista (a rolagem é daqui, não da página). */}
+      <ul className="ufba-scope__list" tabIndex={0} aria-label="Vai ver">
         {items.map(({ source, status }) => {
           const { label, tone } = view[status];
           return (

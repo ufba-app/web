@@ -9,15 +9,17 @@ export type AuthLayoutProps = {
   children: ReactNode;
   /** Linha logo abaixo do cartão, fora dele (ex.: a conta em uso). */
   below?: ReactNode;
+  /** Página sem rolagem: a estrutura é fixa na altura da janela e só a seção com `.ufba-scope` rola, dentro do cartão. */
+  fixed?: boolean;
 };
 
 /**
  * Casca das telas fora do painel (entrar, autorizar app, erro de autorização):
  * bloco marinho com a marca à esquerda e o cartão à direita. Abaixo de 820px, só o cartão.
  */
-export function AuthLayout({ headline, subline, sources = [], children, below }: AuthLayoutProps) {
+export function AuthLayout({ headline, subline, sources = [], children, below, fixed }: AuthLayoutProps) {
   return (
-    <div className="ufba-auth">
+    <div className={fixed ? 'ufba-auth ufba-auth--fixed' : 'ufba-auth'}>
       <section className="ufba-auth__brand" aria-label="ufba.app">
         <span className="ufba-auth__shape ufba-auth__shape--sun" aria-hidden="true" />
         <span className="ufba-auth__shape ufba-auth__shape--ring" aria-hidden="true" />

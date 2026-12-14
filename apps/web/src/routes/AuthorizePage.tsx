@@ -210,6 +210,7 @@ export function AuthorizePage() {
 
   return (
     <AuthLayout
+      fixed
       headline="Você decide quem lê seus dados."
       subline="Só leitura. Dá para revogar quando quiser."
       below={<AccountLine email={me.data.email ?? 'sua conta'} onSwitch={() => void switchAccount()} />}
