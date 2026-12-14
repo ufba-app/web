@@ -57,6 +57,7 @@ export const me = {
       accounts: [{ email: 'marina.costa@ufba.br', status: 'connected', health: OK_HEALTH }],
     },
     siasb: { offered: false, status: 'disconnected', expiresAt: null, syncedAt: null, health: null },
+    gmail: { offered: false, status: 'disconnected', account: null, health: null },
   },
 };
 

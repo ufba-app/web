@@ -415,6 +415,107 @@
                   "accounts"
                 ]
               },
+              "gmail": {
+                "type": "object",
+                "properties": {
+                  "offered": {
+                    "type": "boolean"
+                  },
+                  "status": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "connected",
+                          "reconnect_required"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "disconnected"
+                        ]
+                      }
+                    ]
+                  },
+                  "account": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "health": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "ok",
+                          "degraded",
+                          "action_required",
+                          "unknown"
+                        ]
+                      },
+                      "reason": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "password_required",
+                          "locked",
+                          "token_revoked",
+                          "token_expired",
+                          "session_expired",
+                          "source_unavailable",
+                          "stale_copy",
+                          "partial_data",
+                          "expiring_soon",
+                          "missing_scope",
+                          "never_read"
+                        ]
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "action": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "reconnect",
+                          "unlock",
+                          "retry"
+                        ]
+                      },
+                      "since": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "state",
+                      "reason",
+                      "message",
+                      "action",
+                      "since"
+                    ]
+                  }
+                },
+                "required": [
+                  "offered",
+                  "status",
+                  "account",
+                  "health"
+                ]
+              },
               "siasb": {
                 "type": "object",
                 "properties": {
@@ -530,6 +631,7 @@
               "sigaa",
               "moodle",
               "classroom",
+              "gmail",
               "siasb"
             ]
           }
@@ -609,7 +711,8 @@
                     "sigaa",
                     "moodle",
                     "classroom",
-                    "siasb"
+                    "siasb",
+                    "gmail"
                   ]
                 },
                 "status": {
@@ -652,7 +755,10 @@
                   "enum": [
                     "siasb.schedule_write",
                     "siasb.procedures_write",
-                    "moodle.forum_write"
+                    "moodle.forum_write",
+                    "moodle.assignment_write",
+                    "gmail.read",
+                    "gmail.send"
                   ]
                 },
                 "source": {
@@ -809,7 +915,10 @@
                   "enum": [
                     "siasb.schedule_write",
                     "siasb.procedures_write",
-                    "moodle.forum_write"
+                    "moodle.forum_write",
+                    "moodle.assignment_write",
+                    "gmail.read",
+                    "gmail.send"
                   ]
                 },
                 "source": {
@@ -1605,6 +1714,107 @@
                             "accounts"
                           ]
                         },
+                        "gmail": {
+                          "type": "object",
+                          "properties": {
+                            "offered": {
+                              "type": "boolean"
+                            },
+                            "status": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "connected",
+                                    "reconnect_required"
+                                  ]
+                                },
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "disconnected"
+                                  ]
+                                }
+                              ]
+                            },
+                            "account": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "health": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ok",
+                                    "degraded",
+                                    "action_required",
+                                    "unknown"
+                                  ]
+                                },
+                                "reason": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "enum": [
+                                    "password_required",
+                                    "locked",
+                                    "token_revoked",
+                                    "token_expired",
+                                    "session_expired",
+                                    "source_unavailable",
+                                    "stale_copy",
+                                    "partial_data",
+                                    "expiring_soon",
+                                    "missing_scope",
+                                    "never_read"
+                                  ]
+                                },
+                                "message": {
+                                  "type": "string"
+                                },
+                                "action": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "enum": [
+                                    "reconnect",
+                                    "unlock",
+                                    "retry"
+                                  ]
+                                },
+                                "since": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "format": "date-time"
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "reason",
+                                "message",
+                                "action",
+                                "since"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "offered",
+                            "status",
+                            "account",
+                            "health"
+                          ]
+                        },
                         "siasb": {
                           "type": "object",
                           "properties": {
@@ -1720,6 +1930,7 @@
                         "sigaa",
                         "moodle",
                         "classroom",
+                        "gmail",
                         "siasb"
                       ]
                     }
@@ -4859,6 +5070,78 @@
         }
       }
     },
+    "/connections/gmail/start": {
+      "get": {
+        "operationId": "startGmail",
+        "summary": "Navegação de página inteira: redireciona para o Google (503 com o Gmail desligado)",
+        "tags": [
+          "connections"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Redireciona (Location)"
+          },
+          "default": {
+            "description": "Erro `{ error, message }`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/gmail": {
+      "delete": {
+        "operationId": "disconnectGmail",
+        "summary": "Desconectar o Gmail (apaga as permissões gmail.*)",
+        "tags": [
+          "connections"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ],
+              "description": "Força preflight (CSRF)."
+            },
+            "required": true,
+            "name": "X-UFBA",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Erro `{ error, message }`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/authorize/requests/{id}": {
       "get": {
         "operationId": "getAuthorizationRequest",
@@ -4955,7 +5238,8 @@
                               "sigaa",
                               "moodle",
                               "classroom",
-                              "siasb"
+                              "siasb",
+                              "gmail"
                             ]
                           },
                           "status": {
@@ -4998,7 +5282,10 @@
                             "enum": [
                               "siasb.schedule_write",
                               "siasb.procedures_write",
-                              "moodle.forum_write"
+                              "moodle.forum_write",
+                              "moodle.assignment_write",
+                              "gmail.read",
+                              "gmail.send"
                             ]
                           },
                           "source": {
@@ -5123,10 +5410,13 @@
                       "enum": [
                         "siasb.schedule_write",
                         "siasb.procedures_write",
-                        "moodle.forum_write"
+                        "moodle.forum_write",
+                        "moodle.assignment_write",
+                        "gmail.read",
+                        "gmail.send"
                       ]
                     },
-                    "maxItems": 3
+                    "maxItems": 6
                   }
                 }
               }
@@ -5304,7 +5594,10 @@
                                   "enum": [
                                     "siasb.schedule_write",
                                     "siasb.procedures_write",
-                                    "moodle.forum_write"
+                                    "moodle.forum_write",
+                                    "moodle.assignment_write",
+                                    "gmail.read",
+                                    "gmail.send"
                                   ]
                                 },
                                 "source": {
@@ -5447,7 +5740,10 @@
               "enum": [
                 "siasb.schedule_write",
                 "siasb.procedures_write",
-                "moodle.forum_write"
+                "moodle.forum_write",
+                "moodle.assignment_write",
+                "gmail.read",
+                "gmail.send"
               ]
             },
             "required": true,
@@ -7979,7 +8275,10 @@
                             "enum": [
                               "siasb.schedule_write",
                               "siasb.procedures_write",
-                              "moodle.forum_write"
+                              "moodle.forum_write",
+                              "moodle.assignment_write",
+                              "gmail.read",
+                              "gmail.send"
                             ]
                           },
                           "source": {
@@ -8066,7 +8365,10 @@
               "enum": [
                 "siasb.schedule_write",
                 "siasb.procedures_write",
-                "moodle.forum_write"
+                "moodle.forum_write",
+                "moodle.assignment_write",
+                "gmail.read",
+                "gmail.send"
               ]
             },
             "required": true,

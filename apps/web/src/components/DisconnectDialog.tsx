@@ -1,9 +1,9 @@
 import { Button, Dialog, Notice, ServiceIcon } from '@ufba-app/web-ui';
 import { SiasbIcon } from './siasb/SiasbIcon';
 
-export type DisconnectSource = 'sigaa' | 'moodle' | 'siasb';
+export type DisconnectSource = 'sigaa' | 'moodle' | 'siasb' | 'gmail';
 
-const NAME: Record<DisconnectSource, string> = { sigaa: 'SIGAA', moodle: 'Moodle', siasb: 'SIASB' };
+const NAME: Record<DisconnectSource, string> = { sigaa: 'SIGAA', moodle: 'Moodle', siasb: 'SIASB', gmail: 'Gmail' };
 
 export type DisconnectDialogProps = {
   /** Fonte a desconectar; `null` mantém o diálogo fechado. */

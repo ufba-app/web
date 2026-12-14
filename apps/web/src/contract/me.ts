@@ -66,6 +66,13 @@ export const meSchema = z.object({
       syncedAt: z.nullable(z.string()),
       health: healthSchema,
     }),
+    /** Gmail (@ufba.br). `offered` false (flag desligada na API): o cartão some. */
+    gmail: z.object({
+      offered: z.boolean(),
+      status: z.enum(['connected', 'reconnect_required', 'disconnected']),
+      account: z.nullable(z.string()),
+      health: healthSchema,
+    }),
   }),
 });
 

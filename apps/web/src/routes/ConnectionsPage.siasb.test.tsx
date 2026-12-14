@@ -54,7 +54,7 @@ beforeEach(() => {
     http.get(`${API}/me/academic`, () => HttpResponse.json(academicState())),
     http.post(`${API}/connections/siasb`, async ({ request }) => {
       posts.push({ body: await request.json(), csrf: request.headers.get('x-ufba') });
-      me = withSiasb({ offered: true, status: 'connected', expiresAt: new Date('2026-12-15T15:00:00.000Z').toISOString() });
+      me = withSiasb({ offered: true, status: 'connected', expiresAt: inDays(30) });
       return new HttpResponse(null, { status: 204 });
     }),
     http.delete(`${API}/connections/siasb`, () => {
@@ -126,7 +126,7 @@ describe('/connections · SIASB: conectar', () => {
       http.post(`${API}/connections/siasb`, async ({ request }) => {
         posts.push({ body: await request.json(), csrf: request.headers.get('x-ufba') });
         await gate;
-        me = withSiasb({ offered: true, status: 'connected', expiresAt: new Date('2026-12-15T15:00:00.000Z').toISOString() });
+        me = withSiasb({ offered: true, status: 'connected', expiresAt: inDays(30) });
         return new HttpResponse(null, { status: 204 });
       }),
     );
@@ -144,14 +144,14 @@ describe('/connections · SIASB: conectar', () => {
     release();
 
     const done = await screen.findByRole('dialog', { name: 'SIASB conectado' });
-    expect(within(done).getByText('Acesso válido por 30 dias, até 15 dez.')).toBeInTheDocument();
+    expect(within(done).getByText(/^Acesso válido por 30 dias, até \d{1,2} \S+\.$/)).toBeInTheDocument();
     expect(posts).toEqual([{ body: { password: 's3nh4-do-siasb' }, csrf: '1' }]);
     expect(notify.success).toHaveBeenCalledWith('SIASB conectado.');
     expect(document.body.innerHTML).not.toContain('s3nh4-do-siasb');
 
     await userEvent.click(within(done).getByRole('button', { name: 'Concluir' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(await screen.findByText('Acesso até 15 dez · só leitura')).toBeInTheDocument();
+    expect(await screen.findByText(/^Acesso até \d{1,2} \S+ · só leitura$/)).toBeInTheDocument();
     expect(screen.getByText('4 de 4 conectadas')).toBeInTheDocument();
   });
 
