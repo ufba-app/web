@@ -70,6 +70,8 @@ export const knownErrorCodes = [
   'push_unavailable',
   'too_many_devices',
   'push_device_gone',
+  // Grades salvas por link assinado: o link passou das 48 h (404 `not_found` é token inválido).
+  'link_expired',
 ] as const;
 
 export type KnownErrorCode = (typeof knownErrorCodes)[number];
