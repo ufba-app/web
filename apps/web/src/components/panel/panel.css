@@ -40,16 +40,20 @@
 }
 
 .pn-cal__topo h2 {
+  display: flex;
+  flex-direction: column-reverse; /* o ano vem depois do mês no HTML (leitor de tela) e aparece em cima */
+  align-items: flex-start;
+  gap: 2px;
   margin: 0 auto 0 0;
   font-family: var(--ufba-font-display);
   font-size: 28px;
+  line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
 .pn-cal__topo h2 small {
-  margin-left: 6px;
-  font: 700 18px/1 var(--ufba-font-body);
-  letter-spacing: 0;
+  font: 700 12px/1 var(--ufba-font-body);
+  letter-spacing: 0.08em;
   color: var(--ufba-muted);
 }
 
@@ -736,7 +740,7 @@
   }
 
   .pn-cal__topo h2 small {
-    display: none;
+    font-size: 11px;
   }
 
   .pn-nav {
@@ -989,4 +993,109 @@
 .pn-legenda i.e {
   width: 18px;
   border-radius: 5px;
+}
+
+/* PROTÓTIPO: período do calendário acadêmico (matrícula, trancamento...): verde, com a bandeira do calendário. */
+.pn-ch--academic,
+.pn-selo--academic,
+.pn-ev__fonte--academic {
+  background: var(--ufba-success-soft);
+  color: var(--ufba-success);
+}
+.pn-ch--academic i,
+.pn-pts i.pn-pt--academic,
+.pn-legenda i.ac {
+  background: var(--ufba-success);
+}
+.pn-se--academic {
+  background: var(--ufba-success-soft);
+}
+.pn-se--academic b,
+.pn-se--academic small {
+  color: var(--ufba-success);
+}
+
+/* Faixa contínua (ex.: matrícula web): o cartão sangra pelas bordas da célula e liga os dias do primeiro ao último. */
+.pn-ch--faixa-mid,
+.pn-ch--faixa-end {
+  margin-left: -9px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.pn-ch--faixa-start,
+.pn-ch--faixa-mid {
+  margin-right: -9px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.pn-ch--faixa-start {
+  margin-right: -9px;
+}
+/* No celular (só pontos): uma barra fina que atravessa a célula. */
+.pn-pts i.pn-pt--faixa {
+  flex: 1;
+  height: 6px;
+  border-radius: 0;
+}
+.pn-pts i.pn-pt--faixa-start {
+  margin-left: 6px;
+  border-radius: 3px 0 0 3px;
+}
+.pn-pts i.pn-pt--faixa-end {
+  margin-right: 6px;
+  border-radius: 0 3px 3px 0;
+}
+.pn-pts i.pn-pt--faixa-mid,
+.pn-pts i.pn-pt--faixa-end {
+  margin-left: -1px;
+}
+.pn-pts:has(.pn-pt--faixa) {
+  align-self: stretch;
+  gap: 0;
+}
+.pn-pts:has(.pn-pt--faixa) i:not(.pn-pt--faixa) {
+  margin: 0 2px;
+}
+
+/* Calendário acadêmico e feriado: o nome quebra em até 2 linhas em vez de virar reticências. */
+.pn-ch--academic:not(.pn-ch--faixa),
+.pn-ch--holiday {
+  align-items: flex-start;
+  height: auto;
+  min-height: 22px;
+  padding: 4px 7px;
+  white-space: normal;
+  line-height: 1.15;
+}
+.pn-ch--academic:not(.pn-ch--faixa) i,
+.pn-ch--holiday i {
+  margin-top: 3px;
+}
+.pn-ch--academic:not(.pn-ch--faixa) span,
+.pn-ch--holiday span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+
+/* Faixa: o nome sai do primeiro dia e corre por cima dos dias seguintes (a faixa é uma barra só). */
+.pn-ch--faixa-start {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+.pn-ch--faixa-start span {
+  overflow: visible;
+  text-overflow: clip;
+}
+/* Faixa que continua na semana seguinte: o nome reaparece no domingo e corre pela semana, como no primeiro dia. */
+.pn-dia:nth-child(7n + 1) .pn-ch--faixa {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+.pn-dia:nth-child(7n + 1) .pn-ch--faixa span {
+  overflow: visible;
+  text-overflow: clip;
 }

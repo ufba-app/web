@@ -165,3 +165,37 @@ describe('PanelCalendar · semana', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe('PanelCalendar · calendário acadêmico', () => {
+  const periodo = (date: string, span: 'start' | 'mid' | 'end') => ({
+    id: `academic:${date}`,
+    date,
+    kind: 'academic' as const,
+    title: 'Matrícula web',
+    detail: span === 'start' ? 'Abre · até 26/02' : span === 'end' ? 'Último dia · desde 24/02' : 'Em andamento · até 26/02',
+    source: null,
+    at: '',
+    span,
+  });
+
+  it('o dia diz em texto o que há nele e a legenda explica o verde; o ano fica no cabeçalho', () => {
+    render(
+      <PanelCalendar
+        today="2027-02-10"
+        selected="2027-02-24"
+        mode="month"
+        events={[periodo('2027-02-24', 'start'), periodo('2027-02-25', 'mid'), periodo('2027-02-26', 'end')]}
+        loading={false}
+        onSelect={vi.fn()}
+        onMode={vi.fn()}
+        onNavigate={vi.fn()}
+        onToday={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('button', { name: /^25 de fevereiro/ })).toHaveAccessibleName('25 de fevereiro: Acadêmico, Matrícula web');
+    expect(screen.getByRole('heading', { name: /Fevereiro/ })).toHaveTextContent('Fevereiro2027');
+    expect(screen.getByText('Calendário acadêmico')).toBeInTheDocument();
+    // faixa: o cartão do meio e o do fim ligam ao do começo (classes de posição)
+    expect(document.querySelectorAll('.pn-ch--faixa-start, .pn-ch--faixa-mid, .pn-ch--faixa-end')).toHaveLength(3);
+  });
+});

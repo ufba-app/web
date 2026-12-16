@@ -19,7 +19,7 @@ import {
 } from './model';
 import './panel.css';
 
-const KIND_LABEL: Record<EventKind, string> = { holiday: 'Sem aula', class: 'Aula', session: 'Clínica', exam: 'Prova', deadline: 'Prazo' };
+const KIND_LABEL: Record<EventKind, string> = { holiday: 'Sem aula', class: 'Aula', session: 'Clínica', exam: 'Prova', deadline: 'Prazo', academic: 'Acadêmico' };
 
 /** Quantos cartões cabem numa célula do mês (o resto vira "+N"). No celular só aparecem os pontos. */
 const CHIPS_PER_DAY = 2;
@@ -158,15 +158,15 @@ export function PanelCalendar({ today, selected, mode, events, loading, onSelect
                   >
                     <span className="pn-n">{dayOfMonth(iso)}</span>
                     {list.slice(0, CHIPS_PER_DAY).map((event) => (
-                      <span key={event.id} className={`pn-ch pn-ch--${event.kind}`}>
-                        <i />
-                        <span>{event.title}</span>
+                      <span key={event.id} className={`pn-ch pn-ch--${event.kind}${event.span ? ` pn-ch--faixa pn-ch--faixa-${event.span}` : ''}`}>
+                        {event.span && event.span !== 'start' && new Date(`${iso}T12:00:00Z`).getUTCDay() !== 0 ? null : <i />}
+                        <span>{event.span && event.span !== 'start' && new Date(`${iso}T12:00:00Z`).getUTCDay() !== 0 ? '' : event.title}</span>
                       </span>
                     ))}
                     {list.length > CHIPS_PER_DAY ? <span className="pn-mais">+{list.length - CHIPS_PER_DAY}</span> : null}
                     <span className="pn-pts" aria-hidden="true">
                       {list.slice(0, 3).map((event) => (
-                        <i key={event.id} className={`pn-pt--${event.kind}`} />
+                        <i key={event.id} className={`pn-pt--${event.kind}${event.span ? ` pn-pt--faixa pn-pt--faixa-${event.span}` : ''}`} />
                       ))}
                     </span>
                   </button>
@@ -227,6 +227,11 @@ export function PanelCalendar({ today, selected, mode, events, loading, onSelect
           {kinds.has('class') ? (
             <span>
               <i className="a" /> Aula
+            </span>
+          ) : null}
+          {kinds.has('academic') ? (
+            <span>
+              <i className="ac" /> Calendário acadêmico
             </span>
           ) : null}
           <span>
