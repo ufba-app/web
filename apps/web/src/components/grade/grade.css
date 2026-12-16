@@ -1,0 +1,181 @@
+/* Página de grades salvas. Só tokens do design system (--ufba-*); nada de cor ou raio próprios. */
+.grade-page { display: flex; flex-direction: column; gap: 20px; max-width: 1180px; margin: 0 auto; padding: 28px 24px; box-sizing: border-box; }
+.grade-head h1 { margin: 0; font-family: var(--ufba-font-display); font-weight: 800; font-size: 28px; line-height: 1.15; }
+.grade-head__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 6px 0 0; font-size: 14px; color: var(--ufba-muted); }
+.grade-summary { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; font-size: 14px; font-weight: 700; }
+.grade-summary > span + span::before { content: '·'; margin-right: 12px; color: var(--ufba-muted); font-weight: 400; }
+.grade-summary__ok { color: var(--ufba-success); }
+.grade-summary__bad { color: var(--ufba-danger); }
+.grade-calendar { --sx-calendar-week-grid-padding-left: 0px; }
+.grade-surface { background: var(--ufba-background); border: var(--ufba-border-width) solid var(--ufba-card-border); border-radius: var(--ufba-radius); padding: 16px; min-width: 0; box-sizing: border-box; }
+.grade-surface h2, .grade-side h2 { margin: 0 0 12px; font-family: var(--ufba-font-display); font-weight: 800; font-size: 17px; }
+.grade-layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.grade-layout > .grade-surface { flex: 1 1 400px; }
+.grade-side { flex: 0 1 300px; min-width: 260px; }
+.grade-plans { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.grade-plans > .grade-col { flex: 1 1 440px; display: flex; flex-direction: column; gap: 14px; }
+.grade-col h2 { margin: 0; }
+.grade-diff { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.grade-diff p { margin: 0; }
+.grade-deck { list-style: none; margin: 0; padding: 4px 4px 10px; margin: -4px -4px -2px; display: grid; grid-auto-flow: column; grid-auto-columns: 220px; grid-template-rows: repeat(4, auto); gap: 3px 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.grade-deck::-webkit-scrollbar { display: none; }
+.grade-tile { grid-row: span 4; grid-template-rows: subgrid; scroll-snap-align: start; box-sizing: border-box; display: grid; justify-items: start; gap: 3px; padding: 14px; border-radius: 16px; background: var(--ufba-background); border: var(--ufba-border-width) solid var(--ufba-border); }
+/* Cartão neutro: só o código leva a cor da turma no calendário. */
+.grade-tile__meta { margin-top: 2px; }
+.grade-tile__code { font-family: var(--ufba-font-display); font-weight: 800; font-size: 15px; color: inherit; }
+.grade-tile--conflict .grade-tile__code { color: var(--ufba-danger); }
+.grade-tile__name { min-width: 0; max-width: 100%; font-size: 14px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: inherit; }
+.grade-tile__foot { justify-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding-top: 10px; border-top: var(--ufba-border-width) solid var(--ufba-border); }
+.grade-tile__nature { font-size: 12px; color: var(--ufba-muted); white-space: nowrap; }
+.grade-tile__days { display: flex; flex-wrap: wrap; gap: 4px; }
+.grade-tile__days span { padding: 2px 8px; border-radius: 999px; background: var(--ufba-surface-soft); font-size: 12px; font-weight: 800; color: var(--ufba-foreground); }
+.grade-tile__meta { font-size: 12px; line-height: 1.35; color: var(--ufba-muted); }
+.grade-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ufba-muted); }
+
+/* Schedule-X: o tema padrão ajustado às fontes e cores do ufba.app. */
+.grade-calendar { overflow-x: auto; }
+.grade-calendar .sx-react-calendar-wrapper { min-width: 300px; width: 100%; height: auto; max-height: none; }
+.grade-calendar .sx__calendar-wrapper { --sx-color-surface: var(--ufba-background); --sx-color-on-surface: var(--ufba-foreground); --sx-color-primary: var(--ufba-accent); --sx-color-outline-variant: var(--ufba-border); --sx-border-radius-md: 8px; font-family: var(--ufba-font-body); border: 0; }
+.grade-calendar .sx__calendar { border: 0; height: auto; }
+/* Sem a barra de navegação: a grade não navega entre semanas. */
+.grade-calendar .sx__calendar-header { display: none; }
+.grade-calendar__weekday { font-size: 12px; font-weight: 800; color: var(--ufba-muted); text-transform: capitalize; }
+
+/* Grade discreta: linhas só um tom acima do fundo; sem a faixa colorida do tema nos blocos. */
+.grade-calendar .sx__calendar-wrapper { --sx-color-outline-variant: var(--ufba-surface-soft); }
+.grade-calendar .sx__week-grid__hour, .grade-calendar .sx__time-grid-day, .grade-calendar .sx__week-grid__hour-text,
+.grade-calendar .sx__week-header, .grade-calendar .sx__week-grid__time-axis { border-color: var(--ufba-surface-soft); }
+.grade-calendar .sx__time-grid-event { border: 0; border-radius: 8px; padding: 0; }
+.grade-calendar__hour { font-size: 11px; color: var(--ufba-muted); }
+.grade-ev { box-sizing: border-box; height: 100%; border-radius: 8px;  display: flex; flex-direction: column; gap: 1px; padding: 5px 6px; overflow: hidden; font-size: 12px; line-height: 1.2; }
+.grade-ev b { font-weight: 800; }
+
+.grade-ev--conflict { background: var(--ufba-danger-soft); color: var(--ufba-danger); }
+.grade-calendar .sx__week-grid__hour-text { font-size: 11px; color: var(--ufba-muted); white-space: nowrap; }
+@media (max-width: 520px) { .grade-ev { padding: 4px; font-size: 11px; } .grade-ev span { display: none; } .grade-surface { padding: 8px; } .grade-page { padding: 20px 16px; } }
+
+.grade-calendar .sx__week-grid__time-axis { width: 100%; }
+
+/* Horário de início (acima da linha) e de fim (abaixo) de cada turma, dentro da primeira coluna e alinhados à esquerda. */
+.grade-calendar__mark { position: absolute; left: 4px; z-index: 2; font-size: 11px; font-weight: 700; line-height: 1; color: var(--ufba-muted); pointer-events: none; }
+.grade-calendar__mark--start { transform: translateY(-110%); }
+.grade-calendar__mark--end { transform: translateY(15%); }
+
+/* Quadro simétrico: sem linha na borda esquerda (o tema desenha uma por dia) e blocos com folga igual dos dois lados da coluna. */
+.grade-calendar .sx__time-grid-day.sx__monday { border-left: 0; }
+.grade-calendar .sx__time-grid-event { margin-inline-start: 3px; max-width: calc(100% - 6px); }
+
+/* Destaque ligado: o bloco do calendário e o cartão da turma acendem juntos; o resto esmaece. */
+.grade-tile { transition: border-color .15s, box-shadow .15s; }
+.grade-tile--hover { border-color: currentColor; }
+.grade-tile { cursor: pointer; }
+.grade-ev { cursor: pointer; }
+.grade-ev--hover { box-shadow: inset 0 0 0 1px currentColor; }
+.grade-tile--on { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.grade-ev { transition: opacity .15s, box-shadow .15s; }
+.grade-ev--dim { opacity: .5; }
+.grade-ev--on { box-shadow: inset 0 0 0 2px currentColor; }
+@media (prefers-reduced-motion: reduce) { .grade-tile, .grade-ev { transition: none; } }
+
+.grade-calendar .sx__week-header-border { border-left: 0; border-bottom-color: var(--ufba-border); }
+
+/* Em foco: os horários gerais saem e entram os da turma. */
+.grade-calendar__mark--course { display: none; }
+.grade-calendar__mark--course.is-on { display: block; color: var(--ufba-foreground); }
+.grade-calendar__mark.is-off { display: none; }
+
+.grade-tile__head { justify-self: stretch; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+
+/* Uma grade só: a página ocupa a tela inteira; cabeçalho, turmas e rodapé ficam parados e só o calendário rola. */
+.grade-page--fit { height: 100dvh; overflow: hidden; }
+.grade-page--fit > .grade-col { flex: 1 1 auto; min-height: 0; }
+.grade-page--fit .grade-deck { flex: none; }
+.grade-page--fit .grade-calendar { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+/* O rolável é o contêiner do próprio tema (assim o cabeçalho dos dias, com a linha, fica grudado no topo ao rolar). */
+.grade-page--fit .grade-calendar .sx-react-calendar-wrapper, .grade-page--fit .grade-calendar .sx__calendar-wrapper, .grade-page--fit .grade-calendar .sx__calendar { height: 100%; min-height: 0; max-height: none; }
+.grade-page--fit .grade-calendar .sx__view-container { overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ufba-border) transparent; }
+.grade-surface.grade-col { display: flex; flex-direction: column; gap: 14px; }
+
+.grade-tile--conflict { color: var(--ufba-danger); }
+.grade-tile .grade-tile__code { color: inherit; }
+.grade-meter { display: inline-flex; gap: 3px; align-items: center; }
+.grade-meter span { width: 10px; height: 4px; border-radius: 2px; background: var(--ufba-border); }
+.grade-meter span.is-full { background: currentColor; }
+
+/* Horas: número ao lado dos tracinhos. */
+.grade-hours { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.grade-hours__value { font-size: 12px; font-weight: 700; color: var(--ufba-muted); font-variant-numeric: tabular-nums; }
+
+/* Blocos do calendário: mais ou menos conteúdo conforme a altura do bloco (container query), sempre com o código. */
+.grade-calendar .sx__time-grid-event { container-type: size; }
+.grade-ev { border: var(--ufba-border-width) solid color-mix(in srgb, currentColor 22%, transparent); gap: 2px; padding: 5px 7px; border-radius: 10px; }
+.grade-ev b { font-size: 12px; letter-spacing: .01em; }
+.grade-ev__name, .grade-ev__place { display: none; }
+.grade-ev__name { font-size: 11px; font-weight: 700; line-height: 1.2; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grade-ev__place { font-size: 11px; opacity: .85; }
+@container (min-height: 38px) { .grade-ev__place { display: block; } }
+@container (min-height: 58px) { .grade-ev__name { display: block; } }
+@container (max-width: 90px) { .grade-ev__name { display: none; } }
+
+/* Comparação: abas de grade, etiqueta nos cartões que só existem aqui e blocos tracejados das turmas só da outra grade. */
+.grade-tabs { display: flex; gap: 6px; margin: 8px -5px 0; padding: 5px; overflow-x: auto; }
+.grade-tab { flex: 0 1 auto; max-width: 280px; padding: 8px 16px; border: var(--ufba-border-width) solid var(--ufba-border); border-radius: 999px; background: var(--ufba-background); font: inherit; font-size: 13px; font-weight: 700; color: var(--ufba-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; transition: background .15s, color .15s; }
+.grade-tab:hover { border-color: var(--ufba-accent); }
+.grade-tab[aria-selected='true'] { background: var(--ufba-accent); border-color: var(--ufba-accent); color: var(--ufba-background); }
+.grade-tab:focus-visible { outline: 2px solid var(--ufba-accent); outline-offset: 2px; }
+/* etiqueta de diferença, dentro da linha da turma */
+.grade-tile__diff { font-weight: 800; color: inherit; }
+.grade-ev--ghost { background: transparent; color: var(--ufba-muted); border: var(--ufba-border-width) dashed var(--ufba-muted); cursor: default; opacity: .8; }
+.grade-legend { margin: 0; font-size: 12px; color: var(--ufba-muted); }
+
+/* Foco (teclado ou clique): sempre na cor da turma, nunca o contorno padrão do navegador. */
+.grade-tile:focus { outline: none; }
+.grade-tile:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.grade-calendar .sx__event:focus, .grade-calendar .sx__event:focus-visible { outline: none; }
+.grade-calendar .sx__event:focus-visible .grade-ev { box-shadow: inset 0 0 0 2px currentColor; }
+.grade-tile--on:focus-visible { outline: none; }
+
+.grade-share { margin-left: auto; }
+
+.grade-head__student { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0 0 2px; font-size: 14px; font-weight: 800; color: var(--ufba-muted); }
+
+/* Oito cores de disciplina (tokens --ufba-tone-N); o vermelho é só do choque. */
+.grade-tile--0 { color: var(--ufba-tone-0); }
+.grade-ev--c0 { background: var(--ufba-tone-0-soft); color: var(--ufba-tone-0); }
+.grade-tile--1 { color: var(--ufba-tone-1); }
+.grade-ev--c1 { background: var(--ufba-tone-1-soft); color: var(--ufba-tone-1); }
+.grade-tile--2 { color: var(--ufba-tone-2); }
+.grade-ev--c2 { background: var(--ufba-tone-2-soft); color: var(--ufba-tone-2); }
+.grade-tile--3 { color: var(--ufba-tone-3); }
+.grade-ev--c3 { background: var(--ufba-tone-3-soft); color: var(--ufba-tone-3); }
+.grade-tile--4 { color: var(--ufba-tone-4); }
+.grade-ev--c4 { background: var(--ufba-tone-4-soft); color: var(--ufba-tone-4); }
+.grade-tile--5 { color: var(--ufba-tone-5); }
+.grade-ev--c5 { background: var(--ufba-tone-5-soft); color: var(--ufba-tone-5); }
+.grade-tile--6 { color: var(--ufba-tone-6); }
+.grade-ev--c6 { background: var(--ufba-tone-6-soft); color: var(--ufba-tone-6); }
+.grade-tile--7 { color: var(--ufba-tone-7); }
+.grade-ev--c7 { background: var(--ufba-tone-7-soft); color: var(--ufba-tone-7); }
+
+/* Carrossel no estilo dos serviços de streaming: setas nas bordas (só onde ainda há o que mostrar) e degradê nas pontas. */
+.grade-carousel { position: relative; flex: none; min-width: 0; }
+.grade-carousel__nav { position: absolute; top: 4px; bottom: 10px; z-index: 3; width: 56px; display: flex; align-items: center; border: 0; padding: 0; cursor: pointer; color: var(--ufba-foreground); }
+.grade-carousel__nav--prev { left: -4px; justify-content: flex-start; padding-left: 4px; background: linear-gradient(to right, var(--ufba-background) 35%, transparent); }
+.grade-carousel__nav--next { right: -4px; justify-content: flex-end; padding-right: 4px; background: linear-gradient(to left, var(--ufba-background) 35%, transparent); }
+.grade-carousel__nav svg { box-sizing: content-box; padding: 8px; border-radius: 999px; background: var(--ufba-background); border: var(--ufba-border-width) solid var(--ufba-border); box-shadow: 0 2px 8px rgb(27 42 122 / .12); transition: transform .15s, border-color .15s; }
+.grade-carousel__nav:hover svg { transform: scale(1.08); border-color: var(--ufba-accent); }
+.grade-carousel__nav:focus-visible { outline: 2px solid var(--ufba-accent); outline-offset: -2px; }
+
+.grade-tile__days span.grade-tile__more { background: transparent; border: var(--ufba-border-width) solid var(--ufba-border); color: var(--ufba-muted); }
+
+.grade-head__label { font-weight: 800; color: var(--ufba-foreground); }
+
+/* Celular: a tela é estreita e baixa; aqui a página rola inteira (o cabeçalho dos dias continua grudado no topo). */
+@media (max-width: 640px) {
+  .grade-page--fit { height: auto; min-height: 100dvh; overflow: visible; }
+  .grade-page--fit .grade-calendar { overflow: visible; }
+  .grade-page--fit .grade-calendar .sx-react-calendar-wrapper, .grade-page--fit .grade-calendar .sx__calendar-wrapper, .grade-page--fit .grade-calendar .sx__calendar { height: auto; }
+  .grade-page--fit .grade-calendar .sx__calendar { overflow: visible; }
+  .grade-page--fit .grade-calendar .sx__view-container { overflow: visible; }
+  .grade-share { margin-left: 0; }
+}
