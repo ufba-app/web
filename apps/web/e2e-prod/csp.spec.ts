@@ -903,3 +903,33 @@ test('Conexões: saúde de cada conexão (selo, frase da API e botão), celular 
   await page.screenshot({ path: testInfo.outputPath('conexoes-saude-celular.png'), fullPage: true });
   expect(violations).toEqual([]);
 });
+
+test('a página de grades salvas (/g/<token>) abre sem login, não viola a CSP e gera a imagem de compartilhamento', async ({ page }) => {
+  const violations = await withCsp(page, productionCsp());
+  const course = (code: string, name: string, weekday: number) => ({
+    code, name, group: '01', schedule: 'x', place: 'PAF I (PAF 1)', hours: 60, nature: 'Obrigatória', late: false,
+    blocks: [{ weekday, start: '18:30', end: '20:20' }],
+  });
+  await mockApi(page, {
+    'GET /shared-grades/tok': () => ({
+      body: {
+        term: '2027.1',
+        student: 'Maria da Silva',
+        validUntil: '2026-12-18T17:20:00.000Z',
+        plans: [
+          { letter: 'A', description: 'com Compiladores', savedAt: '2026-12-16T14:40:00.000Z', courses: [course('MATA61', 'Compiladores', 2), course('ENGA47', 'Tecnologia dos Materiais', 3)] },
+          { letter: 'B', description: 'sem Compiladores', savedAt: '2026-12-16T14:42:00.000Z', courses: [course('ENGA47', 'Tecnologia dos Materiais', 3)] },
+        ],
+      },
+    }),
+  });
+
+  await page.goto('/g/tok');
+  await expect(page.getByRole('heading', { name: 'Suas grades para 2027.1' })).toBeVisible();
+  await expect(page.getByText('Maria da Silva')).toBeVisible();
+  await page.getByRole('tab', { name: 'B · sem Compiladores' }).click();
+  await page.getByRole('button', { name: /^ENGA47/ }).click();
+  await page.getByRole('button', { name: 'Compartilhar imagem' }).click();
+  await expect(page.getByRole('button', { name: 'Compartilhar imagem' })).toBeEnabled();
+  expect(violations).toEqual([]);
+});

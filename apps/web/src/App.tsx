@@ -20,6 +20,7 @@ import {
   MoodleCapturePage,
   NotFoundPage,
   PairPage,
+  SharedGradesPage,
   PanelPage,
 } from './routes/lazy';
 
@@ -59,6 +60,8 @@ export function App() {
         <Route path="/error" element={<ErrorPage />} />
         {/* A página que o celular abre pelo QR: tela cheia, fora do menu (e fora de panelPaths e da regra @panel do Caddyfile: o servidor não pode redirecionar quem chega sem login, senão a chave do QR, que só vive no fragmento da URL, se perde). */}
         <Route path="/pair" element={<PairPage />} />
+        {/* Grades salvas por link assinado: sem login, tela cheia, fora do painel e da regra @panel do Caddyfile (o token vai no caminho; o Caddyfile cuida de Referer e noindex). */}
+        <Route path="/g/:token" element={<SharedGradesPage />} />
         <Route element={<AppLayout />}>
           <Route index element={<PanelPage />} />
           <Route path="schedule" element={<ComingSoonPage title="Horário" />} />

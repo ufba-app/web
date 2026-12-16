@@ -19,6 +19,7 @@ const loaders = {
   memoryProjects: () => import('./MemoryProjectsPage'),
   moodleCapture: () => import('./MoodleCapturePage'),
   panel: () => import('./PanelPage'),
+  sharedGrades: () => import('./SharedGradesPage'),
   pair: () => import('./PairPage'),
 };
 
@@ -35,6 +36,7 @@ export const GradesPage = lazy(() => loaders.grades().then((m) => ({ default: m.
 export const ErrorPage = lazy(() => loaders.error().then((m) => ({ default: m.ErrorPage })));
 export const NotFoundPage = lazy(() => loaders.error().then((m) => ({ default: m.NotFoundPage })));
 export const PanelPage = lazy(() => loaders.panel().then((m) => ({ default: m.PanelPage })));
+export const SharedGradesPage = lazy(() => loaders.sharedGrades().then((m) => ({ default: m.SharedGradesPage })));
 export const PairPage = lazy(() => loaders.pair().then((m) => ({ default: m.PairPage })));
 export const MoodleCapturePage = lazy(() => loaders.moodleCapture().then((m) => ({ default: m.MoodleCapturePage })));
 

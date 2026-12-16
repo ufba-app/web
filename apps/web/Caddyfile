@@ -41,6 +41,12 @@
 		@sensitive path /connections/moodle/capture
 		header @sensitive Referrer-Policy "no-referrer"
 
+		# Grades salvas (link assinado, sem login): o token está no caminho, então também não vaza pelo Referer e a página
+		# não entra em buscador. Fica fora de @panel de propósito: quem chega sem login vê a página, não o login.
+		@sharedgrades path /g/*
+		header @sharedgrades Referrer-Policy "no-referrer"
+		header @sharedgrades X-Robots-Tag "noindex, nofollow"
+
 		# Arquivos com hash no nome nunca mudam; o index.html sempre é buscado de novo.
 		@assets path /assets/*
 		header @assets Cache-Control "public, max-age=31536000, immutable"

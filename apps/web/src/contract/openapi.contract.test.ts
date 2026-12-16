@@ -37,6 +37,7 @@ import {
   pairingReadSchema,
   moodleStartSchema,
   sigaaLaunchSchema,
+  sharedGradesSchema,
 } from './index';
 
 /**
@@ -235,6 +236,7 @@ describe('contrato do web × openapi.json da API', () => {
     ['getSigaaKey', sigaaKeySchema],
     ['getSigaaPasskeySlot', passkeySlotSchema],
     ['getPairingInfo', pairingInfoSchema],
+    ['getSharedGrades', sharedGradesSchema],
     ['readPairing', pairingReadSchema],
     ['startMoodle', moodleStartSchema],
     ['getAuthorizationRequest', authorizeRequestSchema],
