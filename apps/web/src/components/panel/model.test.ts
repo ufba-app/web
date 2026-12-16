@@ -198,3 +198,47 @@ describe('eventsFromCalendar', () => {
     expect(eventsFromCalendar(calendar)[0]).toMatchObject({ kind: 'class', detail: null });
   });
 });
+
+describe('períodos do calendário acadêmico (kind academic)', () => {
+  const academic = (date: string, title: string, period: { start: string; end: string; band: boolean }) => ({
+    date,
+    nonTeaching: null,
+    items: [{ id: `academic:2027.1:${title}:${date}`, kind: 'academic' as const, source: 'academic' as const, title, courseName: null, courseCode: null, startsAt: null, endsAt: null, place: null, period }],
+  });
+  const calendar = (days: ReturnType<typeof academic>[]) => ({ from: '2027-02-20', to: '2027-03-10', term: '2027.1', days, sources: [] });
+  const matricula = { start: '2027-02-24', end: '2027-02-26', band: true };
+
+  it('faixa: primeiro, meio e último dia, com o intervalo na linha de apoio e sem selo de fonte', () => {
+    const events = eventsFromCalendar(
+      myCalendarSchema.parse(calendar([academic('2027-02-24', 'Matrícula web', matricula), academic('2027-02-25', 'Matrícula web', matricula), academic('2027-02-26', 'Matrícula web', matricula)])),
+    );
+    expect(events.map((e) => [e.span, e.detail])).toEqual([
+      ['start', 'Abre · até 26/02'],
+      ['mid', 'Em andamento · até 26/02'],
+      ['end', 'Último dia · desde 24/02'],
+    ]);
+    expect(events.every((e) => e.kind === 'academic' && e.source === null)).toBe(true);
+  });
+
+  it('período de um dia, ou de vários dias sem faixa, não vira faixa', () => {
+    const events = eventsFromCalendar(
+      myCalendarSchema.parse(
+        calendar([
+          academic('2027-03-08', 'Resultado da matrícula', { start: '2027-03-08', end: '2027-03-08', band: false }),
+          academic('2027-01-04', 'Pedir transferência', { start: '2027-01-04', end: '2027-01-13', band: false }),
+        ]),
+      ),
+    );
+    expect(events.map((e) => [e.span, e.detail])).toEqual([
+      [undefined, null],
+      [undefined, 'Abre · até 13/01'],
+    ]);
+  });
+
+  it('a faixa vem antes dos outros itens do dia (fica na mesma linha em todos os dias do período)', () => {
+    const base = calendar([academic('2027-02-25', 'Matrícula web', matricula)]);
+    base.days[0]!.items.unshift({ id: 'x', kind: 'class' as never, source: 'sigaa' as never, title: 'Aula', courseName: null, courseCode: null, startsAt: '2027-02-25T08:00:00-03:00', endsAt: '2027-02-25T10:00:00-03:00', place: null } as never);
+    const lista = groupByDay(eventsFromCalendar(myCalendarSchema.parse(base))).get('2027-02-25')!;
+    expect(lista.map((e) => e.kind)).toEqual(['academic', 'class']);
+  });
+});

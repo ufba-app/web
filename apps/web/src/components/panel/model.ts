@@ -14,7 +14,7 @@ export const PANEL_TIME_ZONE = 'America/Bahia';
  * para quem tem acesso a ele); `exam` = prova e `deadline` = prazo (entrega de trabalho, questionário etc.), ambos do SIGAA. NADA de prazos e provas
  * do Moodle e do Classroom.
  */
-export type EventKind = 'holiday' | 'class' | 'session' | 'exam' | 'deadline';
+export type EventKind = 'holiday' | 'class' | 'session' | 'exam' | 'deadline' | 'academic';
 export type EventSource = 'sigaa' | 'moodle' | 'classroom' | 'siasb';
 
 /** O nome da fonte para o leitor de tela e o rótulo (o `web-ui` não conhece o SIASB). */
@@ -32,6 +32,8 @@ export type PanelEvent = {
   source: EventSource | null;
   /** Para ordenar dentro do dia (horário de início). */
   at: string;
+  /** Período desenhado como faixa contínua: a posição deste dia nela (só `academic` com `period.band`). */
+  span?: 'start' | 'mid' | 'end';
 };
 
 const dayFormat = new Intl.DateTimeFormat('en-CA', { timeZone: PANEL_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -168,6 +170,17 @@ function detailOf(item: MyCalendar['days'][number]['items'][number]): string | n
   return [timeSpan(item.startsAt, item.endsAt), place].filter(Boolean).join(' · ') || null;
 }
 
+const dayMonth = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+
+/** Período do calendário acadêmico: a faixa (primeiro, meio, último dia) e a linha de apoio com o intervalo inteiro. */
+function academicOf(date: string, period: { start: string; end: string; band: boolean } | undefined): Pick<PanelEvent, 'span' | 'detail'> {
+  if (!period || period.start === period.end) return { detail: null };
+  const where = date === period.start ? 'start' : date === period.end ? 'end' : 'mid';
+  const detail =
+    where === 'start' ? `Abre · até ${dayMonth(period.end)}` : where === 'end' ? `Último dia · desde ${dayMonth(period.start)}` : `Em andamento · até ${dayMonth(period.end)}`;
+  return { detail, ...(period.band ? { span: where } : {}) };
+}
+
 export function eventsFromCalendar(calendar: MyCalendar | null | undefined): PanelEvent[] {
   if (!calendar) return [];
   return calendar.days.flatMap((day) => {
@@ -181,23 +194,26 @@ export function eventsFromCalendar(calendar: MyCalendar | null | undefined): Pan
         date: day.date,
         kind: item.kind,
         title: item.title,
-        detail: detailOf(item),
-        source: item.source,
+        detail: item.kind === 'academic' ? null : detailOf(item),
+        // O calendário acadêmico não é uma fonte conectada: sem selo de fonte.
+        source: item.source === 'academic' ? null : item.source,
         at: (item.kind === 'deadline' ? item.endsAt : item.startsAt) ?? '',
+        ...(item.kind === 'academic' ? academicOf(day.date, item.period) : {}),
       });
     }
     return events;
   });
 }
 
-const ORDER: Record<EventKind, number> = { exam: 0, deadline: 1, holiday: 2, session: 3, class: 4 };
+const ORDER: Record<EventKind, number> = { exam: 0, deadline: 1, academic: 2, holiday: 3, session: 4, class: 5 };
 
-/** Agrupa por dia; dentro do dia: provas, prazos, o feriado (que explica o dia), as sessões da clínica e as aulas, cada tipo por horário. */
+/** Agrupa por dia; dentro do dia: provas, prazos, os períodos do calendário acadêmico, o feriado (que explica o dia), as sessões da clínica e as aulas, cada tipo por horário (faixas antes de tudo). */
 export function groupByDay(events: PanelEvent[]): Map<string, PanelEvent[]> {
   const byDay = new Map<string, PanelEvent[]>();
   for (const event of events) byDay.set(event.date, [...(byDay.get(event.date) ?? []), event]);
   for (const list of byDay.values()) {
-    list.sort((a, b) => ORDER[a.kind] - ORDER[b.kind] || a.at.localeCompare(b.at) || a.title.localeCompare(b.title, 'pt-BR'));
+    // A faixa vai primeiro, para ficar na mesma linha em todos os dias do período.
+    list.sort((a, b) => Number(!!b.span) - Number(!!a.span) || ORDER[a.kind] - ORDER[b.kind] || a.at.localeCompare(b.at) || a.title.localeCompare(b.title, 'pt-BR'));
   }
   return byDay;
 }
