@@ -1,13 +1,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { border, color, font, fontSize, fontWeight, radius, space, touchTarget } from '../src';
+import { border, color, courseTones, font, fontSize, fontWeight, radius, space, touchTarget } from '../src';
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
 export function toCss(): string {
   const lines = [
     ...Object.entries(color).map(([k, v]) => `  --ufba-${kebab(k)}: ${v};`),
+    ...courseTones.flatMap((t, i) => [`  --ufba-tone-${i}: ${t.main};`, `  --ufba-tone-${i}-soft: ${t.soft};`]),
     `  --ufba-font-display: ${font.display};`,
     `  --ufba-font-body: ${font.body};`,
     `  --ufba-radius: ${radius.base}px;`,
@@ -18,7 +19,7 @@ export function toCss(): string {
 }
 
 export function toJson() {
-  return { color, font, fontWeight, fontSize, radius, border, space, touchTarget };
+  return { color, courseTones, font, fontWeight, fontSize, radius, border, space, touchTarget };
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

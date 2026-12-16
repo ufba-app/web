@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { color, contrastRatio, font, fontSize, radius, space, touchTarget, type ColorToken } from '../src';
+import { color, contrastRatio, courseTones, font, fontSize, radius, space, touchTarget, type ColorToken } from '../src';
 
 describe('tokens', () => {
   test('cores batem com a especificação', () => {
@@ -35,5 +35,14 @@ describe('tokens', () => {
     expect(radius.base).toBe(20);
     expect(touchTarget).toBe(44);
     expect(space.every((s) => s % 4 === 0)).toBe(true);
+  });
+});
+
+describe('courseTones', () => {
+  test('cada par tem contraste AA (sobre o fundo suave e sobre o branco)', () => {
+    for (const tone of courseTones) {
+      expect(contrastRatio(tone.main, tone.soft)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(tone.main, color.background)).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });
